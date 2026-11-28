@@ -1,0 +1,190 @@
+name: Wheelhouse CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: wheelhouse-ci-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  verify:
+    name: Verify repo integrity, format, lint, knip, and typecheck
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: package.json
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Add local workspace binaries to PATH
+        run: echo "$PWD/node_modules/.bin" >> "$GITHUB_PATH"
+
+      - name: Verify public repository integrity
+        run: node scripts/verify-public-repo.mjs
+
+      - name: Check formatting
+        run: vp fmt --check
+
+      - name: Run linter
+        run: vp lint --report-unused-disable-directives --quiet
+
+      - name: Check unused files and exports
+        run: vp run knip:check
+
+      - name: Typecheck packages and apps
+        run: vp run typecheck
+
+  test:
+    name: Unit tests (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            shell: bash
+            electron_cache: ~/.cache/electron
+          - os: macos-latest
+            shell: bash
+            electron_cache: ~/Library/Caches/electron
+          - os: windows-latest
+            shell: pwsh
+            electron_cache: ~/AppData/Local/electron/Cache
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: package.json
+          cache: pnpm
+
+      - name: Install Linux native build libraries
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libsecret-1-dev pkg-config xvfb
+
+      - name: Install dependencies
+        shell: ${{ matrix.shell }}
+        run: pnpm install --frozen-lockfile
+
+      - name: Add local workspace binaries to PATH (POSIX)
+        if: runner.os != 'Windows'
+        shell: bash
+        run: echo "$PWD/node_modules/.bin" >> "$GITHUB_PATH"
+
+      - name: Add local workspace binaries to PATH (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: Add-Content -Path $env:GITHUB_PATH -Value "$PWD\node_modules\.bin"
+
+      - name: Cache Electron download
+        uses: actions/cache@v4
+        with:
+          path: ${{ matrix.electron_cache }}
+          key: electron-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('node_modules/.pnpm/electron@*/node_modules/electron/package.json') }}
+
+      - name: Ensure Electron runtime is installed
+        shell: ${{ matrix.shell }}
+        run: vp run --filter @t3tools/desktop ensure:electron
+
+      - name: Run unit tests (POSIX)
+        if: runner.os != 'Windows'
+        shell: bash
+        run: |
+          vp run --filter @t3tools/contracts test
+          vp run --filter @t3tools/shared test
+          vp run --filter @t3tools/desktop test
+          vp run --filter t3 test
+
+      - name: Run unit tests (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          vp run --filter @t3tools/contracts test
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          vp run --filter @t3tools/shared test
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          vp run --filter @t3tools/desktop test
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          vp run --filter t3 test
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+  desktop_bundle:
+    name: Desktop bundle verification
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: package.json
+          cache: pnpm
+
+      - name: Install Linux native build libraries
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libsecret-1-dev pkg-config
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Add local workspace binaries to PATH
+        run: echo "$PWD/node_modules/.bin" >> "$GITHUB_PATH"
+
+      - name: Cache Electron download
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/electron
+          key: electron-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('node_modules/.pnpm/electron@*/node_modules/electron/package.json') }}
+
+      - name: Ensure Electron runtime is installed
+        run: vp run --filter @t3tools/desktop ensure:electron
+
+      - name: Build desktop bundle
+        run: vp run build:desktop
+
+      - name: Verify preload bundle
+        run: node apps/desktop/scripts/verify-preload-bundle.mjs
+
+      - name: Upload desktop bundle verification artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: wheelhouse-desktop-bundle
+          path: |
+            apps/desktop/dist-electron/boot.cjs
+            apps/desktop/dist-electron/main.cjs
+            apps/desktop/dist-electron/preload.cjs
+          retention-days: 2

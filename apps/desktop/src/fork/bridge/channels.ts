@@ -1,0 +1,92 @@
+import type {
+  SLP_BROWSER_EVENT_CHANNELS as ContractEventChannels,
+  SLP_BROWSER_INVOKE_CHANNELS as ContractInvokeChannels,
+} from "@t3tools/contracts";
+
+/**
+ * The bridge's channel names for the sandboxed preload, which cannot load `@t3tools/contracts`
+ * at runtime. `satisfies typeof` the contract tables makes any drift a type error.
+ */
+export const SLP_BROWSER_INVOKE_CHANNELS = {
+  getSnapshot: "slp-browser:get-snapshot",
+  createSpace: "slp-browser:create-space",
+  updateSpace: "slp-browser:update-space",
+  deleteSpace: "slp-browser:delete-space",
+  moveSpace: "slp-browser:move-space",
+  separateSpaceProfile: "slp-browser:separate-space-profile",
+  createItem: "slp-browser:create-item",
+  updateItem: "slp-browser:update-item",
+  moveItem: "slp-browser:move-item",
+  archiveItems: "slp-browser:archive-items",
+  restoreItem: "slp-browser:restore-item",
+  deleteItems: "slp-browser:delete-items",
+  resetItemToPinnedUrl: "slp-browser:reset-item",
+  searchArchivedItems: "slp-browser:search-archived-items",
+  searchSuggestions: "slp-browser:search-suggestions",
+  createSplit: "slp-browser:create-split",
+  updateSplit: "slp-browser:update-split",
+  dissolveSplit: "slp-browser:dissolve-split",
+  activateItem: "slp-browser:activate-item",
+  activateSpace: "slp-browser:activate-space",
+  wakeItem: "slp-browser:wake-item",
+  sleepItem: "slp-browser:sleep-item",
+  reopenClosedItem: "slp-browser:reopen-closed-item",
+  openBrowserWindow: "slp-browser:open-browser-window",
+  openLittleWindow: "slp-browser:open-little-window",
+  updateWindow: "slp-browser:update-window",
+  closeWindow: "slp-browser:close-window",
+  setWindowChrome: "slp-browser:set-window-chrome",
+  moveLittleToSpace: "slp-browser:move-little-to-space",
+  moveItemToWindow: "slp-browser:move-item-to-window",
+  focusT3Window: "slp-browser:focus-t3-window",
+  searchHistory: "slp-browser:search-history",
+  clearHistory: "slp-browser:clear-history",
+  listProfiles: "slp-browser:list-profiles",
+  getSettings: "slp-browser:get-settings",
+  setSettings: "slp-browser:set-settings",
+  getAgentContextSettings: "slp-browser:get-agent-context-settings",
+  setAgentContextSettings: "slp-browser:set-agent-context-settings",
+  bootstrapAgentProject: "slp-browser:bootstrap-agent-project",
+  detectArc: "slp-browser:detect-arc",
+  importArc: "slp-browser:import-arc",
+  pickPasswordFile: "slp-browser:pick-password-file",
+  listCredentials: "slp-browser:list-credentials",
+  deleteCredential: "slp-browser:delete-credential",
+  respondToCredentialSavePrompt: "slp-browser:respond-credential-save-prompt",
+  getAgentActivity: "slp-browser:get-agent-activity",
+  setServerTab: "slp-browser:set-server-tab",
+  lendTab: "slp-browser:lend-tab",
+  returnTab: "slp-browser:return-tab",
+  respondToLendRequest: "slp-browser:respond-lend-request",
+  takeOver: "slp-browser:take-over",
+  handBack: "slp-browser:hand-back",
+  stopLease: "slp-browser:stop-lease",
+  reloadForAgent: "slp-browser:reload-for-agent",
+  stopAllAgents: "slp-browser:stop-all-agents",
+  stopAgent: "slp-browser:stop-agent",
+  listPendingAgentRequests: "slp-browser:list-pending-agent-requests",
+  listAgentGrants: "slp-browser:list-agent-grants",
+  resumeAgentGrant: "slp-browser:resume-agent-grant",
+  revokeAgentGrant: "slp-browser:revoke-agent-grant",
+  resolveHandoff: "slp-browser:resolve-handoff",
+  listAudit: "slp-browser:list-audit",
+  clearAudit: "slp-browser:clear-audit",
+} as const satisfies typeof ContractInvokeChannels;
+
+export const SLP_BROWSER_EVENT_CHANNELS = {
+  storeChanged: "slp-browser:event:store-changed",
+  openRequest: "slp-browser:event:open-request",
+  shellCommand: "slp-browser:event:shell-command",
+  agentActivityChanged: "slp-browser:event:agent-activity",
+  lendRequest: "slp-browser:event:lend-request",
+  lendRequestSettled: "slp-browser:event:lend-request-settled",
+  handoff: "slp-browser:event:handoff",
+  handoffSettled: "slp-browser:event:handoff-settled",
+  credentialSavePrompt: "slp-browser:event:credential-save-prompt",
+  importProgress: "slp-browser:event:import-progress",
+} as const satisfies typeof ContractEventChannels;
+
+export const SLP_BROWSER_CONTRACT_VERSION = 1;
+
+export const eventListenerName = (name: string) =>
+  `on${name.charAt(0).toUpperCase()}${name.slice(1)}`;

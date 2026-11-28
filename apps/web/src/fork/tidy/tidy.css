@@ -1,0 +1,116 @@
+.wh-tidy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--wh-space-12);
+  width: 320px;
+  padding: var(--wh-space-16);
+}
+
+.wh-tidy-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--wh-space-8);
+}
+
+.wh-tidy-title {
+  margin: 0;
+  font-family: var(--wh-font-display);
+  font-size: var(--wh-text-15);
+  font-weight: 600;
+  letter-spacing: var(--wh-track-display);
+  color: var(--wh-ink);
+}
+
+.wh-tidy-count {
+  font-size: var(--wh-text-11);
+  color: var(--wh-ink-faint);
+}
+
+.wh-tidy-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--wh-space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.wh-tidy-row {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--wh-space-8);
+  padding: var(--wh-space-8);
+  border-radius: var(--wh-radius-row);
+  transition: opacity var(--wh-dur-row-fade) var(--wh-ease-out);
+}
+
+.wh-tidy-row:hover {
+  background: var(--wh-hover);
+}
+
+.wh-tidy-row.is-dropped {
+  opacity: 0.45;
+}
+
+.wh-tidy-body {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.wh-tidy-action {
+  font-size: var(--wh-text-12);
+  color: var(--wh-ink);
+}
+
+.wh-tidy-detail {
+  overflow: hidden;
+  font-size: var(--wh-text-11);
+  color: var(--wh-ink-faint);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.wh-tidy-drop {
+  flex: none;
+  padding: 2px var(--wh-space-6);
+  border: 1px solid var(--wh-rule);
+  border-radius: var(--wh-radius-chip);
+  background: transparent;
+  color: var(--wh-ink-soft);
+  font-family: var(--wh-font-ui);
+  font-size: var(--wh-text-11);
+  cursor: pointer;
+}
+
+.wh-tidy-drop:hover {
+  background: var(--wh-hover);
+}
+
+.wh-tidy-foot {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--wh-space-8);
+}
+
+.wh-tidy-apply {
+  padding: var(--wh-space-6) var(--wh-space-12);
+  border: 0;
+  border-radius: var(--wh-radius-control);
+  background: var(--wh-carbon);
+  color: var(--wh-sheet);
+  font-family: var(--wh-font-ui);
+  font-size: var(--wh-text-12);
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity var(--wh-dur-hover) var(--wh-ease-out);
+}
+
+.wh-tidy-apply:disabled {
+  opacity: 0.5;
+  cursor: default;
+}

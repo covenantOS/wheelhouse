@@ -1,0 +1,189 @@
+{
+  "favorites": [
+    {
+      "provider": "devin",
+      "model": "vendor/model-1"
+    },
+    {
+      "provider": "pi",
+      "model": "vendor/model-2"
+    }
+  ],
+  "providerModelPreferences": {
+    "claudeAgent": {
+      "hiddenModels": [
+        "vendor/model-3",
+        "vendor/model-4",
+        "vendor/model-5",
+        "vendor/model-6",
+        "vendor/model-7",
+        "vendor/model-8",
+        "vendor/model-9",
+        "vendor/model-10",
+        "vendor/model-11"
+      ],
+      "modelOrder": []
+    },
+    "cursor": {
+      "hiddenModels": [
+        "vendor/model-12",
+        "vendor/model-13",
+        "vendor/model-14",
+        "vendor/model-15",
+        "vendor/model-16",
+        "vendor/model-17",
+        "vendor/model-18",
+        "vendor/model-19",
+        "vendor/model-20",
+        "vendor/model-21",
+        "vendor/model-22",
+        "vendor/model-23",
+        "vendor/model-24",
+        "vendor/model-25",
+        "vendor/model-26",
+        "vendor/model-27",
+        "vendor/model-28",
+        "vendor/model-29",
+        "vendor/model-30",
+        "vendor/model-31",
+        "vendor/model-32",
+        "vendor/model-33",
+        "vendor/model-34",
+        "vendor/model-35",
+        "vendor/model-36",
+        "vendor/model-37",
+        "vendor/model-38",
+        "vendor/model-39",
+        "vendor/model-40",
+        "vendor/model-41",
+        "vendor/model-42",
+        "vendor/model-43",
+        "vendor/model-44",
+        "vendor/model-45",
+        "vendor/model-46",
+        "vendor/model-47",
+        "vendor/model-48",
+        "vendor/model-49",
+        "vendor/model-50",
+        "vendor/model-51",
+        "vendor/model-52"
+      ],
+      "modelOrder": []
+    },
+    "custom_acp_a": {
+      "hiddenModels": [],
+      "modelOrder": ["vendor/model-53", "vendor/model-54"]
+    },
+    "custom_acp_b": {
+      "hiddenModels": [],
+      "modelOrder": ["vendor/model-55", "vendor/model-56"]
+    }
+  },
+  "projectSettingsFolded": true,
+  "enableAgentDeviceAccess": true,
+  "enableDeviceSupport": true,
+  "deviceOnboardingCompleted": true,
+  "idleCompaction": "onReturn",
+  "autoResumeLimitedThreads": true,
+  "guestSharingEnabled": true,
+  "linkedEnvironmentsEnabled": true,
+  "providerInstances": {
+    "codex": {
+      "driver": "codex",
+      "enabled": true,
+      "config": {
+        "binaryPath": "/scrubbed/binaryPath",
+        "customModels": []
+      }
+    },
+    "cursor": {
+      "driver": "cursor",
+      "enabled": true,
+      "config": {
+        "binaryPath": "/scrubbed/binaryPath",
+        "apiEndpoint": "https://scrubbed.invalid",
+        "customModels": []
+      }
+    },
+    "opencode": {
+      "driver": "opencode",
+      "enabled": true,
+      "config": {
+        "binaryPath": "/scrubbed/binaryPath",
+        "customModels": []
+      }
+    },
+    "grok": {
+      "driver": "grok",
+      "enabled": true,
+      "config": {
+        "binaryPath": "/scrubbed/binaryPath"
+      }
+    },
+    "custom_acp_a": {
+      "driver": "acpRegistry",
+      "displayName": "Custom Agent A",
+      "environment": [
+        {
+          "name": "CUSTOM_PROFILE_VERSION",
+          "value": "scrubbed",
+          "sensitive": false
+        }
+      ],
+      "enabled": true,
+      "config": {
+        "source": "local",
+        "commandPath": "/scrubbed/commandPath",
+        "commandArgs": ["--scrubbed-arg"],
+        "customModels": []
+      }
+    },
+    "custom_acp_b": {
+      "driver": "acpRegistry",
+      "displayName": "Custom Agent B",
+      "environment": [
+        {
+          "name": "CUSTOM_PROFILE_VERSION",
+          "value": "scrubbed",
+          "sensitive": false
+        }
+      ],
+      "enabled": true,
+      "config": {
+        "source": "local",
+        "commandPath": "/scrubbed/commandPath",
+        "commandArgs": [
+          "--scrubbed-arg",
+          "--scrubbed-arg",
+          "--scrubbed-arg",
+          "--scrubbed-arg",
+          "--scrubbed-arg"
+        ],
+        "customModels": []
+      }
+    },
+    "devin": {
+      "driver": "acpRegistry",
+      "displayName": "Devin",
+      "enabled": true,
+      "config": {
+        "source": "local",
+        "commandPath": "/scrubbed/commandPath",
+        "commandArgs": ["--scrubbed-arg"],
+        "customModels": []
+      }
+    },
+    "pi": {
+      "driver": "pi",
+      "environment": [
+        {
+          "name": "MORPH_API_KEY",
+          "value": "",
+          "sensitive": true,
+          "valueRedacted": true
+        }
+      ],
+      "enabled": true
+    }
+  }
+}

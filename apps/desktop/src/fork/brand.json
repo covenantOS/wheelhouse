@@ -1,0 +1,18 @@
+{
+  "appId": "ai.keystonecloud.wheelhouse",
+  "devAppId": "ai.keystonecloud.wheelhouse.dev",
+  "productName": "Wheelhouse",
+  "displayBrand": "Wheelhouse by Keystone",
+  "homepageUrl": "https://keystonecloud.ai",
+  "packageName": "Wheelhouse",
+  "uninstallGuid": "2af25dd1-ca25-4c97-9e58-8503defa13b1",
+  "userDataDirName": "Wheelhouse",
+  "devUserDataDirName": "Wheelhouse-dev",
+  "homeDirName": ".wheelhouse",
+  "artifactName": "Wheelhouse-${version}-${arch}.${ext}",
+  "updateFeed": "off",
+  "scheme": "wheelhouse",
+  "devScheme": "wheelhouse-dev",
+  "nsisInclude": "packaging/wheelhouse/installer.nsh",
+  "windowsIconIco": "packaging/wheelhouse/icon.ico"
+}

@@ -1,0 +1,1771 @@
+{
+  "version": 1,
+  "firebaseSyncState": {
+    "lastSynced": 700000000
+  },
+  "sidebar": {
+    "containers": [
+      {
+        "global": {}
+      },
+      {
+        "spaces": [
+          {
+            "id": "S1",
+            "title": "Personal",
+            "profile": {
+              "default": true
+            },
+            "containerIDs": ["unpinned", "S1-TODAY", "pinned", "S1-PIN"],
+            "newContainerIDs": [
+              {
+                "unpinned": {
+                  "_0": {
+                    "shared": {}
+                  }
+                }
+              },
+              "S1-TODAY",
+              {
+                "pinned": {}
+              },
+              "S1-PIN"
+            ],
+            "customInfo": {
+              "iconType": {
+                "emoji_v2": "🏡"
+              },
+              "windowTheme": {
+                "primaryColorPalette": {
+                  "midTone": {
+                    "red": 0.2,
+                    "green": 0.4,
+                    "blue": 0.6
+                  }
+                },
+                "baseColors": [
+                  {
+                    "red": 0.1,
+                    "green": 0.2,
+                    "blue": 0.3
+                  },
+                  {
+                    "red": 0.4,
+                    "green": 0.5,
+                    "blue": 0.6
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "id": "S2",
+            "title": "Work",
+            "profile": {
+              "default": true
+            },
+            "containerIDs": ["unpinned", "S2-TODAY", "pinned", "S2-PIN"],
+            "newContainerIDs": [
+              {
+                "unpinned": {
+                  "_0": {
+                    "shared": {}
+                  }
+                }
+              },
+              "S2-TODAY",
+              {
+                "pinned": {}
+              },
+              "S2-PIN"
+            ],
+            "customInfo": {
+              "iconType": {
+                "icon": "briefcase"
+              }
+            }
+          },
+          {
+            "id": "S3",
+            "title": "Research",
+            "profile": {
+              "custom": {
+                "_0": {
+                  "directoryBasename": "Profile 1"
+                }
+              }
+            },
+            "containerIDs": ["unpinned", "S3-TODAY", "pinned", "S3-PIN"],
+            "newContainerIDs": [
+              {
+                "unpinned": {
+                  "_0": {
+                    "shared": {}
+                  }
+                }
+              },
+              "S3-TODAY",
+              {
+                "pinned": {}
+              },
+              "S3-PIN"
+            ],
+            "customInfo": {
+              "iconType": {
+                "emoji_v2": "🔬"
+              }
+            }
+          },
+          {
+            "id": "S4",
+            "title": "Design",
+            "profile": {
+              "custom": {
+                "_0": {
+                  "directoryBasename": "Profile 4"
+                }
+              }
+            },
+            "containerIDs": ["unpinned", "S4-TODAY", "pinned", "S4-PIN"],
+            "newContainerIDs": [
+              {
+                "unpinned": {
+                  "_0": {
+                    "shared": {}
+                  }
+                }
+              },
+              "S4-TODAY",
+              {
+                "pinned": {}
+              },
+              "S4-PIN"
+            ],
+            "customInfo": {
+              "iconType": {
+                "icon": "paintpalette"
+              },
+              "windowTheme": {
+                "primaryColorPalette": {
+                  "midTone": {
+                    "red": 0.6,
+                    "green": 0.3,
+                    "blue": 0.2
+                  }
+                },
+                "baseColors": [
+                  {
+                    "red": 0.1,
+                    "green": 0.2,
+                    "blue": 0.3
+                  },
+                  {
+                    "red": 0.4,
+                    "green": 0.5,
+                    "blue": 0.6
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "id": "S5",
+            "title": "Finance",
+            "profile": {
+              "custom": {
+                "_0": {
+                  "directoryBasename": "Profile 6"
+                }
+              }
+            },
+            "containerIDs": ["unpinned", "S5-TODAY", "pinned", "S5-PIN"],
+            "newContainerIDs": [
+              {
+                "unpinned": {
+                  "_0": {
+                    "shared": {}
+                  }
+                }
+              },
+              "S5-TODAY",
+              {
+                "pinned": {}
+              },
+              "S5-PIN"
+            ],
+            "customInfo": {
+              "iconType": {
+                "emoji_v2": "💰"
+              }
+            }
+          },
+          {
+            "id": "S6",
+            "title": "Reading",
+            "profile": {
+              "custom": {
+                "_0": {
+                  "directoryBasename": "Profile 7"
+                }
+              }
+            },
+            "containerIDs": ["unpinned", "S6-TODAY", "pinned", "S6-PIN"],
+            "newContainerIDs": [
+              {
+                "unpinned": {
+                  "_0": {
+                    "shared": {}
+                  }
+                }
+              },
+              "S6-TODAY",
+              {
+                "pinned": {}
+              },
+              "S6-PIN"
+            ],
+            "customInfo": {
+              "iconType": {
+                "icon": "book"
+              }
+            }
+          },
+          {
+            "id": "S7",
+            "title": "Archive Test",
+            "profile": {
+              "custom": {
+                "_0": {
+                  "directoryBasename": "Profile 8"
+                }
+              }
+            },
+            "containerIDs": ["unpinned", "S7-TODAY", "pinned", "S7-PIN"],
+            "newContainerIDs": [
+              {
+                "unpinned": {
+                  "_0": {
+                    "shared": {}
+                  }
+                }
+              },
+              "S7-TODAY",
+              {
+                "pinned": {}
+              },
+              "S7-PIN"
+            ],
+            "customInfo": {
+              "iconType": {
+                "emoji_v2": "🗃"
+              }
+            }
+          }
+        ],
+        "items": [
+          "S1-PIN",
+          {
+            "id": "S1-PIN",
+            "parentID": null,
+            "childrenIds": ["S1-FOLDER", "S1-P1", "S1-P2", "S1-P3", "S1-P4", "S1-P5"],
+            "title": null,
+            "isUnread": false,
+            "createdAt": 700000000,
+            "data": {
+              "itemContainer": {
+                "containerType": {
+                  "spaceItems": {
+                    "_0": "S1"
+                  }
+                }
+              }
+            }
+          },
+          "S1-FOLDER-TAB",
+          {
+            "id": "S1-FOLDER-TAB",
+            "parentID": "S1-FOLDER",
+            "childrenIds": [],
+            "title": null,
+            "isUnread": false,
+            "createdAt": 700000000,
+            "data": {
+              "tab": {
+                "savedURL": "https://nested.example/S1",
+                "savedTitle": "Nested",
+                "timeLastActiveAt": 700000100
+              }
+            }
+          },
+          "S1-LIVE",
+          {
+            "id": "S1-LIVE",
+            "parentID": "S1-FOLDER",
+            "childrenIds": [],
+            "title": "Pull Requests",
+            "isUnread": false,
+            "createdAt": 700000000,
+            "data": {
+              "list": {
+                "automaticLiveFolderData": {
+                  "kind": "github"
+                },
+                "customInfo": {}
+              }
+            }
+          },
+          "S1-FOLDER",
+          {
+            "id": "S1-FOLDER",
+            "parentID": "S1-PIN",
+            "childrenIds": ["S1-FOLDER-TAB", "S1-LIVE"],
+            "title": "Projects",
+            "isUnread": false,
+            "createdAt": 700000000,
+            "data": {
+              "list": {}
+            }
+          },
+          "S1-P1",
+          {
+            "id": "S1-P1",
+            "parentID": "S1-PIN",
+            "childrenIds": [],
+            "title": null,
+            "isUnread": false,
+            "createdAt": 700000000,
+            "data": {
+              "tab": {
+                "savedURL": "https://pinned.example/S1/1",
+                "savedTitle": "Pinned 1",
+                "timeLastActiveAt": 700000100
+              }
+            }
+          },
+          "S1-P2",
+          {
+            "id": "S1-P2",
+            "parentID": "S1-PIN",
+            "childrenIds": [],
+            "title": null,
+            "isUnread": false,
+            "createdAt": 700000000,
+            "data": {
+              "tab": {
+                "savedURL": "https://pinned.example/S1/2",
+                "savedTitle": "Pinned 2",
+                "timeLastActiveAt": 700000100
+              }
+            }
+          },
+          "S1-P3",
+          {
+            "id": "S1-P3",
+            "parentID": "S1-PIN",
+            "childrenIds": [],
+            "title": null,
+            "isUnread": false,
+            "createdAt": 700000000,
+            "data": {
+              "tab": {
+                "savedURL": "https://pinned.example/S1/3",
+                "savedTitle": "Pinned 3",
+                "timeLastActiveAt": 700000100
+              }
+            }
+          },
+          "S1-P4",
+          {
+            "id": "S1-P4",
+            "parentID": "S1-PIN",
+            "childrenIds": [],
+            "title": null,
+            "isUnread": false,
+            "createdAt": 700000000,
+            "data": {
+              "tab": {
+                "savedURL": "https://pinned.example/S1/4",
+                "savedTitle": "Pinned 4",
+                "timeLastActiveAt": 700000100
+              }
+            }
+          },
+          "S1-P5",
+          {
+            "id": "S1-P5",
+            "parentID": "S1-PIN",
+            "childrenIds": [],
+            "title": null,
+            "isUnread": false,
+            "createdAt": 700000000,
+            "data": {
+              "tab": {
+                "savedURL": "https://pinned.example/S1/5",
+                "savedTitle": "Pinned 5",
+                "timeLastActiveAt": 700000100
+              }
+            }
+          },
+          "S2-PIN",
+          {
+            "id": "S2-PIN",
+            "parentID": null,
+            "childrenIds": ["S2-P0", "S2-SPLIT", "S2-P2", "S2-P3", "S2-P4"],
+            "title": null,
+            "isUnread": false,
+            "createdAt": 700000000,
+            "data": {
+              "itemContainer": {
+                "containerType": {
+                  "spaceItems": {
+                    "_0": "S2"
+                  }
+                }
+              }
+            }
+          },
+          "S2-P0",
+          {
+            "id": "S2-P0",
+            "parentID": "S2-PIN",
+            "childrenIds": [],
+            "title": null,
+            "isUnread": false,
+            "createdAt": 700000000,
+            "data": {
+              "tab": {
+                "savedURL": "https://pinned.example/S2/0",
+                "savedTitle": "Pinned 0",
+                "timeLastActiveAt": 700000100
+              }
+            }
+          },
+          "S2-SPLIT-A",
+          {
+            "id": "S2-SPLIT-A",
+            "parentID": "S2-SPLIT",
+            "childrenIds": [],
+            "title": null,
+            "isUnread": false,
+            "createdAt": 700000000,
+            "data": {
+              "tab": {
+                "savedURL": "https://split.example/S2/a",
+                "savedTitle": "Split A",
+                "timeLastActiveAt": 700000100
+              }
+            }
+          },
+          "S2-SPLIT-B",
+          {
+            "id": "S2-SPLIT-B",
+            "parentID": "S2-SPLIT",
+            "childrenIds": [],
+            "title": null,
+            "isUnread": false,
+            "createdAt": 700000000,
+            "data": {
+              "tab": {
+                "savedURL": "https://split.example/S2/b",
+                "savedTitle": "Split B",
+                "timeLastActiveAt": 700000100
+              }
+            }
+          },
+          "S2-SPLIT",
+          {
+            "id": "S2-SPLIT",
+            "parentID": "S2-PIN",
+            "childrenIds": ["S2-SPLIT-A", "S2-SPLIT-B"],
+            "title": "Pair",
+            "isUnread": false,
+            "createdAt": 700000000,
+            "data": {
+              "splitView": {
+                "layout": "horizontal"
+              }
+            }
+          },
+          "S2-P2",
+          {
+            "id": "S2-P2",
+            "parentID": "S2-PIN",
+            "childrenIds": [],
+            "title": null,
+            "isUnread": false,
+            "createdAt": 700000000,
+            "data": {
+              "tab": {
+                "savedURL": "https://pinned.example/S2/2",
+                "savedTitle": "Pinned 2",
+                "timeLastActiveAt": 700000100
+              }
+            }
+          },
+          "S2-P3",
+          {
+            "id": "S2-P3",
+            "parentID": "S2-PIN",
+            "childrenIds": [],
+            "title": null,
+            "isUnread": false,
+            "createdAt": 700000000,
+            "data": {
+              "tab": {
+                "savedURL": "https://pinned.example/S2/3",
+                "savedTitle": "Pinned 3",
+                "timeLastActiveAt": 700000100
+              }
+            }
+          },
+          "S2-P4",
+          {
+            "id": "S2-P4",
+            "parentID": "S2-PIN",
+            "childrenIds": [],
+            "title": null,
+            "isUnread": false,
+            "createdAt": 700000000,
+            "data": {
+              "tab": {
+                "savedURL": "https://pinned.example/S2/4",
+                "savedTitle": "Pinned 4",
+                "timeLastActiveAt": 700000100
+              }
+            }
+          },
+          "S3-PIN",
+          {
+            "id": "S3-PIN",
+            "parentID": null,
+            "childrenIds": ["S3-P0", "S3-P1", "S3-FOLDER", "S3-P3"],
+            "title": null,
+            "isUnread": false,
+            "createdAt": 700000000,
+            "data": {
+              "itemContainer": {
+                "containerType": {
+                  "spaceItems": {
+                    "_0": "S3"
+                  }
+                }
+              }
+            }
+          },
+          "S3-P0",
+          {
+            "id": "S3-P0",
+            "parentID": "S3-PIN",
+            "childrenIds": [],
+            "title": null,
+            "isUnread": false,
+            "createdAt": 700000000,
+            "data": {
+              "tab": {
+                "savedURL": "https://pinned.example/S3/0",
+                "savedTitle": "Pinned 0",
+                "timeLastActiveAt": 700000100
+              }
+            }
+          },
+          "S3-P1",
+          {
+            "id": "S3-P1",
+            "parentID": "S3-PIN",
+            "childrenIds": [],
+            "title": null,
+            "isUnread": false,
+            "createdAt": 700000000,
+            "data": {
+              "tab": {
+                "savedURL": "https://pinned.example/S3/1",
+                "savedTitle": "Pinned 1",
+                "timeLastActiveAt": 700000100
+              }
+            }
+          },
+          "S3-FOLDER-TAB",
+          {
+            "id": "S3-FOLDER-TAB",
+            "parentID": "S3-FOLDER",
+            "childrenIds": [],
+            "title": null,
+            "isUnread": false,
+            "createdAt": 700000000,
+            "data": {
+              "tab": {
+                "savedURL": "https://nested.example/S3",
+                "savedTitle": "Nested",
+                "timeLastActiveAt": 700000100
+              }
+            }
+          },
+          "S3-FOLDER",
+          {
+            "id": "S3-FOLDER",
+            "parentID": "S3-PIN",
+            "childrenIds": ["S3-FOLDER-TAB"],
+            "title": "Reading list",
+            "isUnread": false,
+            "createdAt": 700000000,
+            "data": {
+              "list": {}
+            }
+          },
+          "S3-P3",
+          {
+            "id": "S3-P3",
+            "parentID": "S3-PIN",
+            "childrenIds": [],
+            "title": null,
+            "isUnread": false,
+            "createdAt": 700000000,
+            "data": {
+              "tab": {
+                "savedURL": "https://pinned.example/S3/3",
+                "savedTitle": "Pinned 3",
+                "timeLastActiveAt": 700000100
+              }
+            }
+          },
+          "S4-PIN",
+          {
+            "id": "S4-PIN",
+            "parentID": null,
+            "childrenIds": ["S4-P0", "S4-P1", "S4-FOLDER"],
+            "title": null,
+            "isUnread": false,
+            "createdAt": 700000000,
+            "data": {
+              "itemContainer": {
+                "containerType": {
+                  "spaceItems": {
+                    "_0": "S4"
+                  }
+                }
+              }
+            }
+          },
+          "S4-P0",
+          {
+            "id": "S4-P0",
+            "parentID": "S4-PIN",
+            "childrenIds": [],
+            "title": null,
+            "isUnread": false,
+            "createdAt": 700000000,
+            "data": {
+              "tab": {
+                "savedURL": "https://pinned.example/S4/0",
+                "savedTitle": "Pinned 0",
+                "timeLastActiveAt": 700000100
+              }
+            }
+          },
+          "S4-P1",
+          {
+            "id": "S4-P1",
+            "parentID": "S4-PIN",
+            "childrenIds": [],
+            "title": null,
+            "isUnread": false,
+            "createdAt": 700000000,
+            "data": {
+              "tab": {
+                "savedURL": "https://pinned.example/S4/1",
+                "savedTitle": "Pinned 1",
+                "timeLastActiveAt": 700000100
+              }
+            }
+          },
+          "S4-FOLDER-LEAF",
+          {
+            "id": "S4-FOLDER-LEAF",
+            "parentID": "S4-FOLDER-INNER",
+            "childrenIds": [],
+            "title": null,
+            "isUnread": false,
+            "createdAt": 700000000,
+            "data": {
+              "tab": {
+                "savedURL": "https://nested.example/S4/leaf",
+                "savedTitle": "Leaf",
+                "timeLastActiveAt": 700000100
+              }
+            }
+          },
+          "S4-FOLDER-INNER",
+          {
+            "id": "S4-FOLDER-INNER",
+            "parentID": "S4-FOLDER",
+            "childrenIds": ["S4-FOLDER-LEAF"],
+            "title": "Inner",
+            "isUnread": false,
+            "createdAt": 700000000,
+            "data": {
+              "list": {}
+            }
+          },
+          "S4-FOLDER",
+          {
+            "id": "S4-FOLDER",
+            "parentID": "S4-PIN",
+            "childrenIds": ["S4-FOLDER-INNER"],
+            "title": "Outer",
+            "isUnread": false,
+            "createdAt": 700000000,
+            "data": {
+              "list": {}
+            }
+          },
+          "S5-PIN",
+          {
+            "id": "S5-PIN",
+            "parentID": null,
+            "childrenIds": ["S5-P0", "S5-FOLDER", "S5-P2"],
+            "title": null,
+            "isUnread": false,
+            "createdAt": 700000000,
+            "data": {
+              "itemContainer": {
+                "containerType": {
+                  "spaceItems": {
+                    "_0": "S5"
+                  }
+                }
+              }
+            }
+          },
+          "S5-P0",
+          {
+            "id": "S5-P0",
+            "parentID": "S5-PIN",
+            "childrenIds": [],
+            "title": null,
+            "isUnread": false,
+            "createdAt": 700000000,
+            "data": {
+              "tab": {
+                "savedURL": "https://pinned.example/S5/0",
+                "savedTitle": "Pinned 0",
+                "timeLastActiveAt": 700000100
+              }
+            }
+          },
+          "S5-FOLDER-LEAF",
+          {
+            "id": "S5-FOLDER-LEAF",
+            "parentID": "S5-FOLDER-INNER",
+            "childrenIds": [],
+            "title": null,
+            "isUnread": false,
+            "createdAt": 700000000,
+            "data": {
+              "tab": {
+                "savedURL": "https://nested.example/S5/leaf",
+                "savedTitle": "Leaf",
+                "timeLastActiveAt": 700000100
+              }
+            }
+          },
+          "S5-FOLDER-INNER",
+          {
+            "id": "S5-FOLDER-INNER",
+            "parentID": "S5-FOLDER",
+            "childrenIds": ["S5-FOLDER-LEAF"],
+            "title": "Inner",
+            "isUnread": false,
+            "createdAt": 700000000,
+            "data": {
+              "list": {}
+            }
+          },
+          "S5-FOLDER",
+          {
+            "id": "S5-FOLDER",
+            "parentID": "S5-PIN",
+            "childrenIds": ["S5-FOLDER-INNER"],
+            "title": "Outer",
+            "isUnread": false,
+            "createdAt": 700000000,
+            "data": {
+              "list": {}
+            }
+          },
+          "S5-P2",
+          {
+            "id": "S5-P2",
+            "parentID": "S5-PIN",
+            "childrenIds": [],
+            "title": null,
+            "isUnread": false,
+            "createdAt": 700000000,
+            "data": {
+              "tab": {
+                "savedURL": "https://pinned.example/S5/2",
+                "savedTitle": "Pinned 2",
+                "timeLastActiveAt": 700000100
+              }
+            }
+          },
+          "S6-PIN",
+          {
+            "id": "S6-PIN",
+            "parentID": null,
+            "childrenIds": ["S6-P0", "S6-FOLDER", "S6-P2"],
+            "title": null,
+            "isUnread": false,
+            "createdAt": 700000000,
+            "data": {
+              "itemContainer": {
+                "containerType": {
+                  "spaceItems": {
+                    "_0": "S6"
+                  }
+                }
+              }
+            }
+          },
+          "S6-P0",
+          {
+            "id": "S6-P0",
+            "parentID": "S6-PIN",
+            "childrenIds": [],
+            "title": null,
+            "isUnread": false,
+            "createdAt": 700000000,
+            "data": {
+              "tab": {
+                "savedURL": "https://pinned.example/S6/0",
+                "savedTitle": "Pinned 0",
+                "timeLastActiveAt": 700000100
+              }
+            }
+          },
+          "S6-FOLDER-LEAF",
+          {
+            "id": "S6-FOLDER-LEAF",
+            "parentID": "S6-FOLDER",
+            "childrenIds": [],
+            "title": null,
+            "isUnread": false,
+            "createdAt": 700000000,
+            "data": {
+              "tab": {
+                "savedURL": "https://nested.example/S6/leaf",
+                "savedTitle": "Leaf",
+                "timeLastActiveAt": 700000100
+              }
+            }
+          },
+          "S6-FOLDER",
+          {
+            "id": "S6-FOLDER",
+            "parentID": "S6-PIN",
+            "childrenIds": ["S6-FOLDER-LEAF"],
+            "title": "Shelf",
+            "isUnread": false,
+            "createdAt": 700000000,
+            "data": {
+              "list": {}
+            }
+          },
+          "S6-P2",
+          {
+            "id": "S6-P2",
+            "parentID": "S6-PIN",
+            "childrenIds": [],
+            "title": null,
+            "isUnread": false,
+            "createdAt": 700000000,
+            "data": {
+              "tab": {
+                "savedURL": "https://pinned.example/S6/2",
+                "savedTitle": "Pinned 2",
+                "timeLastActiveAt": 700000100
+              }
+            }
+          },
+          "S7-PIN",
+          {
+            "id": "S7-PIN",
+            "parentID": null,
+            "childrenIds": ["S7-FOLDER"],
+            "title": null,
+            "isUnread": false,
+            "createdAt": 700000000,
+            "data": {
+              "itemContainer": {
+                "containerType": {
+                  "spaceItems": {
+                    "_0": "S7"
+                  }
+                }
+              }
+            }
+          },
+          "S7-FOLDER-LEAF",
+          {
+            "id": "S7-FOLDER-LEAF",
+            "parentID": "S7-FOLDER-INNER",
+            "childrenIds": [],
+            "title": null,
+            "isUnread": false,
+            "createdAt": 700000000,
+            "data": {
+              "tab": {
+                "savedURL": "https://nested.example/S7/leaf",
+                "savedTitle": "Leaf",
+                "timeLastActiveAt": 700000100
+              }
+            }
+          },
+          "S7-FOLDER-INNER",
+          {
+            "id": "S7-FOLDER-INNER",
+            "parentID": "S7-FOLDER-MIDDLE",
+            "childrenIds": ["S7-FOLDER-LEAF"],
+            "title": "Inner",
+            "isUnread": false,
+            "createdAt": 700000000,
+            "data": {
+              "list": {}
+            }
+          },
+          "S7-FOLDER-MIDDLE",
+          {
+            "id": "S7-FOLDER-MIDDLE",
+            "parentID": "S7-FOLDER",
+            "childrenIds": ["S7-FOLDER-INNER"],
+            "title": "Middle",
+            "isUnread": false,
+            "createdAt": 700000000,
+            "data": {
+              "list": {}
+            }
+          },
+          "S7-FOLDER",
+          {
+            "id": "S7-FOLDER",
+            "parentID": "S7-PIN",
+            "childrenIds": ["S7-FOLDER-MIDDLE"],
+            "title": "Outer",
+            "isUnread": false,
+            "createdAt": 700000000,
+            "data": {
+              "list": {}
+            }
+          },
+          "S1-TODAY",
+          {
+            "id": "S1-TODAY",
+            "parentID": null,
+            "childrenIds": ["S1-T0", "S1-T1", "S1-T2", "S1-TSPLIT"],
+            "title": null,
+            "isUnread": false,
+            "createdAt": 700000000,
+            "data": {
+              "itemContainer": {
+                "containerType": {
+                  "spaceItems": {
+                    "_0": "S1"
+                  }
+                }
+              }
+            }
+          },
+          "S1-T0",
+          {
+            "id": "S1-T0",
+            "parentID": "S1-TODAY",
+            "childrenIds": [],
+            "title": null,
+            "isUnread": false,
+            "createdAt": 700000000,
+            "data": {
+              "tab": {
+                "savedURL": "https://today.example/S1/0",
+                "savedTitle": "Today 0",
+                "timeLastActiveAt": 700000100
+              }
+            }
+          },
+          "S1-T1",
+          {
+            "id": "S1-T1",
+            "parentID": "S1-TODAY",
+            "childrenIds": [],
+            "title": null,
+            "isUnread": false,
+            "createdAt": 700000000,
+            "data": {
+              "tab": {
+                "savedURL": "https://today.example/S1/1",
+                "savedTitle": "Today 1",
+                "timeLastActiveAt": 700000100
+              }
+            }
+          },
+          "S1-T2",
+          {
+            "id": "S1-T2",
+            "parentID": "S1-TODAY",
+            "childrenIds": [],
+            "title": null,
+            "isUnread": false,
+            "createdAt": 700000000,
+            "data": {
+              "tab": {
+                "savedURL": "https://today.example/S1/2",
+                "savedTitle": "Today 2",
+                "timeLastActiveAt": 700000100
+              }
+            }
+          },
+          "S1-TSPLIT-A",
+          {
+            "id": "S1-TSPLIT-A",
+            "parentID": "S1-TSPLIT",
+            "childrenIds": [],
+            "title": null,
+            "isUnread": false,
+            "createdAt": 700000000,
+            "data": {
+              "tab": {
+                "savedURL": "https://today.example/S1/split-a",
+                "savedTitle": "Split A",
+                "timeLastActiveAt": 700000100
+              }
+            }
+          },
+          "S1-TSPLIT-B",
+          {
+            "id": "S1-TSPLIT-B",
+            "parentID": "S1-TSPLIT",
+            "childrenIds": [],
+            "title": null,
+            "isUnread": false,
+            "createdAt": 700000000,
+            "data": {
+              "tab": {
+                "savedURL": "https://today.example/S1/split-b",
+                "savedTitle": "Split B",
+                "timeLastActiveAt": 700000100
+              }
+            }
+          },
+          "S1-TSPLIT",
+          {
+            "id": "S1-TSPLIT",
+            "parentID": "S1-TODAY",
+            "childrenIds": ["S1-TSPLIT-A", "S1-TSPLIT-B"],
+            "title": null,
+            "isUnread": false,
+            "createdAt": 700000000,
+            "data": {
+              "splitView": {
+                "layout": "horizontal"
+              }
+            }
+          },
+          "S2-TODAY",
+          {
+            "id": "S2-TODAY",
+            "parentID": null,
+            "childrenIds": ["S2-T0", "S2-T1"],
+            "title": null,
+            "isUnread": false,
+            "createdAt": 700000000,
+            "data": {
+              "itemContainer": {
+                "containerType": {
+                  "spaceItems": {
+                    "_0": "S2"
+                  }
+                }
+              }
+            }
+          },
+          "S2-T0",
+          {
+            "id": "S2-T0",
+            "parentID": "S2-TODAY",
+            "childrenIds": [],
+            "title": null,
+            "isUnread": false,
+            "createdAt": 700000000,
+            "data": {
+              "tab": {
+                "savedURL": "https://today.example/S2/0",
+                "savedTitle": "Today 0",
+                "timeLastActiveAt": 700000100
+              }
+            }
+          },
+          "S2-T1",
+          {
+            "id": "S2-T1",
+            "parentID": "S2-TODAY",
+            "childrenIds": [],
+            "title": null,
+            "isUnread": false,
+            "createdAt": 700000000,
+            "data": {
+              "tab": {
+                "savedURL": "https://today.example/S2/1",
+                "savedTitle": "Today 1",
+                "timeLastActiveAt": 700000100
+              }
+            }
+          },
+          "S2-ARCHIVED",
+          {
+            "id": "S2-ARCHIVED",
+            "parentID": "S2-TODAY",
+            "childrenIds": [],
+            "title": null,
+            "isUnread": false,
+            "createdAt": 700000000,
+            "data": {
+              "tab": {
+                "savedURL": "https://archived.example/S2",
+                "savedTitle": "Archived",
+                "timeLastActiveAt": 700000100
+              }
+            }
+          },
+          "S3-TODAY",
+          {
+            "id": "S3-TODAY",
+            "parentID": null,
+            "childrenIds": ["S3-T0", "S3-T1"],
+            "title": null,
+            "isUnread": false,
+            "createdAt": 700000000,
+            "data": {
+              "itemContainer": {
+                "containerType": {
+                  "spaceItems": {
+                    "_0": "S3"
+                  }
+                }
+              }
+            }
+          },
+          "S3-T0",
+          {
+            "id": "S3-T0",
+            "parentID": "S3-TODAY",
+            "childrenIds": [],
+            "title": null,
+            "isUnread": false,
+            "createdAt": 700000000,
+            "data": {
+              "tab": {
+                "savedURL": "https://today.example/S3/0",
+                "savedTitle": "Today 0",
+                "timeLastActiveAt": 700000100
+              }
+            }
+          },
+          "S3-T1",
+          {
+            "id": "S3-T1",
+            "parentID": "S3-TODAY",
+            "childrenIds": [],
+            "title": null,
+            "isUnread": false,
+            "createdAt": 700000000,
+            "data": {
+              "tab": {
+                "savedURL": "https://today.example/S3/1",
+                "savedTitle": "Today 1",
+                "timeLastActiveAt": 700000100
+              }
+            }
+          },
+          "S1-ORPHAN",
+          {
+            "id": "S1-ORPHAN",
+            "parentID": "S1-PIN",
+            "childrenIds": [],
+            "title": null,
+            "isUnread": false,
+            "createdAt": 700000000,
+            "data": {
+              "tab": {
+                "savedURL": "https://orphan.example/",
+                "savedTitle": "Orphan",
+                "timeLastActiveAt": 700000100
+              }
+            }
+          },
+          "FAV-DEFAULT",
+          {
+            "id": "FAV-DEFAULT",
+            "parentID": null,
+            "childrenIds": [
+              "FAV-DEFAULT-0",
+              "FAV-DEFAULT-1",
+              "FAV-DEFAULT-2",
+              "FAV-DEFAULT-3",
+              "FAV-DEFAULT-4"
+            ],
+            "title": null,
+            "isUnread": false,
+            "createdAt": 700000000,
+            "data": {
+              "itemContainer": {
+                "containerType": {
+                  "topApps": {
+                    "_0": {
+                      "default": true
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "FAV-DEFAULT-0",
+          {
+            "id": "FAV-DEFAULT-0",
+            "parentID": "FAV-DEFAULT",
+            "childrenIds": [],
+            "title": null,
+            "isUnread": false,
+            "createdAt": 700000000,
+            "data": {
+              "tab": {
+                "savedURL": "https://favorite.example/FAV-DEFAULT/0",
+                "savedTitle": "Favorite 0",
+                "timeLastActiveAt": 700000100
+              }
+            }
+          },
+          "FAV-DEFAULT-1",
+          {
+            "id": "FAV-DEFAULT-1",
+            "parentID": "FAV-DEFAULT",
+            "childrenIds": [],
+            "title": null,
+            "isUnread": false,
+            "createdAt": 700000000,
+            "data": {
+              "tab": {
+                "savedURL": "https://favorite.example/FAV-DEFAULT/1",
+                "savedTitle": "Favorite 1",
+                "timeLastActiveAt": 700000100
+              }
+            }
+          },
+          "FAV-DEFAULT-2",
+          {
+            "id": "FAV-DEFAULT-2",
+            "parentID": "FAV-DEFAULT",
+            "childrenIds": [],
+            "title": null,
+            "isUnread": false,
+            "createdAt": 700000000,
+            "data": {
+              "tab": {
+                "savedURL": "https://favorite.example/FAV-DEFAULT/2",
+                "savedTitle": "Favorite 2",
+                "timeLastActiveAt": 700000100
+              }
+            }
+          },
+          "FAV-DEFAULT-3",
+          {
+            "id": "FAV-DEFAULT-3",
+            "parentID": "FAV-DEFAULT",
+            "childrenIds": [],
+            "title": null,
+            "isUnread": false,
+            "createdAt": 700000000,
+            "data": {
+              "tab": {
+                "savedURL": "https://favorite.example/FAV-DEFAULT/3",
+                "savedTitle": "Favorite 3",
+                "timeLastActiveAt": 700000100
+              }
+            }
+          },
+          "FAV-DEFAULT-4",
+          {
+            "id": "FAV-DEFAULT-4",
+            "parentID": "FAV-DEFAULT",
+            "childrenIds": [],
+            "title": null,
+            "isUnread": false,
+            "createdAt": 700000000,
+            "data": {
+              "tab": {
+                "savedURL": "https://favorite.example/FAV-DEFAULT/4",
+                "savedTitle": "Favorite 4",
+                "timeLastActiveAt": 700000100
+              }
+            }
+          },
+          "FAV-P1",
+          {
+            "id": "FAV-P1",
+            "parentID": null,
+            "childrenIds": [
+              "FAV-P1-0",
+              "FAV-P1-1",
+              "FAV-P1-2",
+              "FAV-P1-3",
+              "FAV-P1-4",
+              "FAV-P1-5",
+              "FAV-P1-6",
+              "FAV-P1-7",
+              "FAV-P1-8"
+            ],
+            "title": null,
+            "isUnread": false,
+            "createdAt": 700000000,
+            "data": {
+              "itemContainer": {
+                "containerType": {
+                  "topApps": {
+                    "_0": {
+                      "custom": {
+                        "_0": {
+                          "directoryBasename": "Profile 1"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "FAV-P1-0",
+          {
+            "id": "FAV-P1-0",
+            "parentID": "FAV-P1",
+            "childrenIds": [],
+            "title": null,
+            "isUnread": false,
+            "createdAt": 700000000,
+            "data": {
+              "tab": {
+                "savedURL": "https://favorite.example/FAV-P1/0",
+                "savedTitle": "Favorite 0",
+                "timeLastActiveAt": 700000100
+              }
+            }
+          },
+          "FAV-P1-1",
+          {
+            "id": "FAV-P1-1",
+            "parentID": "FAV-P1",
+            "childrenIds": [],
+            "title": null,
+            "isUnread": false,
+            "createdAt": 700000000,
+            "data": {
+              "tab": {
+                "savedURL": "https://favorite.example/FAV-P1/1",
+                "savedTitle": "Favorite 1",
+                "timeLastActiveAt": 700000100
+              }
+            }
+          },
+          "FAV-P1-2",
+          {
+            "id": "FAV-P1-2",
+            "parentID": "FAV-P1",
+            "childrenIds": [],
+            "title": null,
+            "isUnread": false,
+            "createdAt": 700000000,
+            "data": {
+              "tab": {
+                "savedURL": "https://favorite.example/FAV-P1/2",
+                "savedTitle": "Favorite 2",
+                "timeLastActiveAt": 700000100
+              }
+            }
+          },
+          "FAV-P1-3",
+          {
+            "id": "FAV-P1-3",
+            "parentID": "FAV-P1",
+            "childrenIds": [],
+            "title": null,
+            "isUnread": false,
+            "createdAt": 700000000,
+            "data": {
+              "tab": {
+                "savedURL": "https://favorite.example/FAV-P1/3",
+                "savedTitle": "Favorite 3",
+                "timeLastActiveAt": 700000100
+              }
+            }
+          },
+          "FAV-P1-4",
+          {
+            "id": "FAV-P1-4",
+            "parentID": "FAV-P1",
+            "childrenIds": [],
+            "title": null,
+            "isUnread": false,
+            "createdAt": 700000000,
+            "data": {
+              "tab": {
+                "savedURL": "https://favorite.example/FAV-P1/4",
+                "savedTitle": "Favorite 4",
+                "timeLastActiveAt": 700000100
+              }
+            }
+          },
+          "FAV-P1-5",
+          {
+            "id": "FAV-P1-5",
+            "parentID": "FAV-P1",
+            "childrenIds": [],
+            "title": null,
+            "isUnread": false,
+            "createdAt": 700000000,
+            "data": {
+              "tab": {
+                "savedURL": "https://favorite.example/FAV-P1/5",
+                "savedTitle": "Favorite 5",
+                "timeLastActiveAt": 700000100
+              }
+            }
+          },
+          "FAV-P1-6",
+          {
+            "id": "FAV-P1-6",
+            "parentID": "FAV-P1",
+            "childrenIds": [],
+            "title": null,
+            "isUnread": false,
+            "createdAt": 700000000,
+            "data": {
+              "tab": {
+                "savedURL": "https://favorite.example/FAV-P1/6",
+                "savedTitle": "Favorite 6",
+                "timeLastActiveAt": 700000100
+              }
+            }
+          },
+          "FAV-P1-7",
+          {
+            "id": "FAV-P1-7",
+            "parentID": "FAV-P1",
+            "childrenIds": [],
+            "title": null,
+            "isUnread": false,
+            "createdAt": 700000000,
+            "data": {
+              "tab": {
+                "savedURL": "https://favorite.example/FAV-P1/7",
+                "savedTitle": "Favorite 7",
+                "timeLastActiveAt": 700000100
+              }
+            }
+          },
+          "FAV-P1-8",
+          {
+            "id": "FAV-P1-8",
+            "parentID": "FAV-P1",
+            "childrenIds": [],
+            "title": null,
+            "isUnread": false,
+            "createdAt": 700000000,
+            "data": {
+              "tab": {
+                "savedURL": "https://favorite.example/FAV-P1/8",
+                "savedTitle": "Favorite 8",
+                "timeLastActiveAt": 700000100
+              }
+            }
+          },
+          "FAV-P3",
+          {
+            "id": "FAV-P3",
+            "parentID": null,
+            "childrenIds": ["FAV-P3-0", "FAV-P3-1", "FAV-P3-2"],
+            "title": null,
+            "isUnread": false,
+            "createdAt": 700000000,
+            "data": {
+              "itemContainer": {
+                "containerType": {
+                  "topApps": {
+                    "_0": {
+                      "custom": {
+                        "_0": {
+                          "directoryBasename": "Profile 3"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "FAV-P3-0",
+          {
+            "id": "FAV-P3-0",
+            "parentID": "FAV-P3",
+            "childrenIds": [],
+            "title": null,
+            "isUnread": false,
+            "createdAt": 700000000,
+            "data": {
+              "tab": {
+                "savedURL": "https://favorite.example/FAV-P3/0",
+                "savedTitle": "Favorite 0",
+                "timeLastActiveAt": 700000100
+              }
+            }
+          },
+          "FAV-P3-1",
+          {
+            "id": "FAV-P3-1",
+            "parentID": "FAV-P3",
+            "childrenIds": [],
+            "title": null,
+            "isUnread": false,
+            "createdAt": 700000000,
+            "data": {
+              "tab": {
+                "savedURL": "https://favorite.example/FAV-P3/1",
+                "savedTitle": "Favorite 1",
+                "timeLastActiveAt": 700000100
+              }
+            }
+          },
+          "FAV-P3-2",
+          {
+            "id": "FAV-P3-2",
+            "parentID": "FAV-P3",
+            "childrenIds": [],
+            "title": null,
+            "isUnread": false,
+            "createdAt": 700000000,
+            "data": {
+              "tab": {
+                "savedURL": "https://favorite.example/FAV-P3/2",
+                "savedTitle": "Favorite 2",
+                "timeLastActiveAt": 700000100
+              }
+            }
+          },
+          "FAV-P4",
+          {
+            "id": "FAV-P4",
+            "parentID": null,
+            "childrenIds": [
+              "FAV-P4-0",
+              "FAV-P4-1",
+              "FAV-P4-2",
+              "FAV-P4-3",
+              "FAV-P4-4",
+              "FAV-P4-5",
+              "FAV-P4-6",
+              "FAV-P4-7",
+              "FAV-P4-8"
+            ],
+            "title": null,
+            "isUnread": false,
+            "createdAt": 700000000,
+            "data": {
+              "itemContainer": {
+                "containerType": {
+                  "topApps": {
+                    "_0": {
+                      "custom": {
+                        "_0": {
+                          "directoryBasename": "Profile 4"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "FAV-P4-0",
+          {
+            "id": "FAV-P4-0",
+            "parentID": "FAV-P4",
+            "childrenIds": [],
+            "title": null,
+            "isUnread": false,
+            "createdAt": 700000000,
+            "data": {
+              "tab": {
+                "savedURL": "https://favorite.example/FAV-P4/0",
+                "savedTitle": "Favorite 0",
+                "timeLastActiveAt": 700000100
+              }
+            }
+          },
+          "FAV-P4-1",
+          {
+            "id": "FAV-P4-1",
+            "parentID": "FAV-P4",
+            "childrenIds": [],
+            "title": null,
+            "isUnread": false,
+            "createdAt": 700000000,
+            "data": {
+              "tab": {
+                "savedURL": "https://favorite.example/FAV-P4/1",
+                "savedTitle": "Favorite 1",
+                "timeLastActiveAt": 700000100
+              }
+            }
+          },
+          "FAV-P4-2",
+          {
+            "id": "FAV-P4-2",
+            "parentID": "FAV-P4",
+            "childrenIds": [],
+            "title": null,
+            "isUnread": false,
+            "createdAt": 700000000,
+            "data": {
+              "tab": {
+                "savedURL": "https://favorite.example/FAV-P4/2",
+                "savedTitle": "Favorite 2",
+                "timeLastActiveAt": 700000100
+              }
+            }
+          },
+          "FAV-P4-3",
+          {
+            "id": "FAV-P4-3",
+            "parentID": "FAV-P4",
+            "childrenIds": [],
+            "title": null,
+            "isUnread": false,
+            "createdAt": 700000000,
+            "data": {
+              "tab": {
+                "savedURL": "https://favorite.example/FAV-P4/3",
+                "savedTitle": "Favorite 3",
+                "timeLastActiveAt": 700000100
+              }
+            }
+          },
+          "FAV-P4-4",
+          {
+            "id": "FAV-P4-4",
+            "parentID": "FAV-P4",
+            "childrenIds": [],
+            "title": null,
+            "isUnread": false,
+            "createdAt": 700000000,
+            "data": {
+              "tab": {
+                "savedURL": "https://favorite.example/FAV-P4/4",
+                "savedTitle": "Favorite 4",
+                "timeLastActiveAt": 700000100
+              }
+            }
+          },
+          "FAV-P4-5",
+          {
+            "id": "FAV-P4-5",
+            "parentID": "FAV-P4",
+            "childrenIds": [],
+            "title": null,
+            "isUnread": false,
+            "createdAt": 700000000,
+            "data": {
+              "tab": {
+                "savedURL": "https://favorite.example/FAV-P4/5",
+                "savedTitle": "Favorite 5",
+                "timeLastActiveAt": 700000100
+              }
+            }
+          },
+          "FAV-P4-6",
+          {
+            "id": "FAV-P4-6",
+            "parentID": "FAV-P4",
+            "childrenIds": [],
+            "title": null,
+            "isUnread": false,
+            "createdAt": 700000000,
+            "data": {
+              "tab": {
+                "savedURL": "https://favorite.example/FAV-P4/6",
+                "savedTitle": "Favorite 6",
+                "timeLastActiveAt": 700000100
+              }
+            }
+          },
+          "FAV-P4-7",
+          {
+            "id": "FAV-P4-7",
+            "parentID": "FAV-P4",
+            "childrenIds": [],
+            "title": null,
+            "isUnread": false,
+            "createdAt": 700000000,
+            "data": {
+              "tab": {
+                "savedURL": "https://favorite.example/FAV-P4/7",
+                "savedTitle": "Favorite 7",
+                "timeLastActiveAt": 700000100
+              }
+            }
+          },
+          "FAV-P4-8",
+          {
+            "id": "FAV-P4-8",
+            "parentID": "FAV-P4",
+            "childrenIds": [],
+            "title": null,
+            "isUnread": false,
+            "createdAt": 700000000,
+            "data": {
+              "tab": {
+                "savedURL": "https://favorite.example/FAV-P4/8",
+                "savedTitle": "Favorite 8",
+                "timeLastActiveAt": 700000100
+              }
+            }
+          }
+        ],
+        "topAppsContainerIDs": [
+          {
+            "default": true
+          },
+          "FAV-DEFAULT",
+          {
+            "custom": {
+              "_0": {
+                "directoryBasename": "Profile 1"
+              }
+            }
+          },
+          "FAV-P1",
+          {
+            "custom": {
+              "_0": {
+                "directoryBasename": "Profile 3"
+              }
+            }
+          },
+          "FAV-P3",
+          {
+            "custom": {
+              "_0": {
+                "directoryBasename": "Profile 4"
+              }
+            }
+          },
+          "FAV-P4"
+        ]
+      }
+    ]
+  }
+}
