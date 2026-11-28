@@ -61,13 +61,10 @@ jobs:
       matrix:
         include:
           - os: ubuntu-latest
-            shell: bash
             electron_cache: ~/.cache/electron
           - os: macos-latest
-            shell: bash
             electron_cache: ~/Library/Caches/electron
           - os: windows-latest
-            shell: pwsh
             electron_cache: ~/AppData/Local/electron/Cache
     steps:
       - name: Checkout
@@ -89,8 +86,14 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y libsecret-1-dev pkg-config xvfb
 
-      - name: Install dependencies
-        shell: ${{ matrix.shell }}
+      - name: Install dependencies (POSIX)
+        if: runner.os != 'Windows'
+        shell: bash
+        run: pnpm install --frozen-lockfile
+
+      - name: Install dependencies (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
         run: pnpm install --frozen-lockfile
 
       - name: Add local workspace binaries to PATH (POSIX)
@@ -109,8 +112,14 @@ jobs:
           path: ${{ matrix.electron_cache }}
           key: electron-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('node_modules/.pnpm/electron@*/node_modules/electron/package.json') }}
 
-      - name: Ensure Electron runtime is installed
-        shell: ${{ matrix.shell }}
+      - name: Ensure Electron runtime is installed (POSIX)
+        if: runner.os != 'Windows'
+        shell: bash
+        run: vp run --filter @t3tools/desktop ensure:electron
+
+      - name: Ensure Electron runtime is installed (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
         run: vp run --filter @t3tools/desktop ensure:electron
 
       - name: Run unit tests (POSIX)

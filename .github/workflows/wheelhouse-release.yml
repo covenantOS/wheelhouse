@@ -28,21 +28,18 @@ jobs:
             platform: win
             target: nsis
             arch: x64
-            shell: pwsh
             electron_cache: ~/AppData/Local/electron/Cache
           - label: macOS arm64 (.dmg)
             os: macos-latest
             platform: mac
             target: dmg
             arch: arm64
-            shell: bash
             electron_cache: ~/Library/Caches/electron
           - label: Linux x64 (.AppImage)
             os: ubuntu-latest
             platform: linux
             target: AppImage
             arch: x64
-            shell: bash
             electron_cache: ~/.cache/electron
     steps:
       - name: Checkout
@@ -64,23 +61,29 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y libsecret-1-dev pkg-config imagemagick
 
-      - name: Install dependencies
-        shell: ${{ matrix.shell }}
+      - name: Install dependencies (POSIX)
+        if: runner.os != 'Windows'
+        shell: bash
+        run: pnpm install --frozen-lockfile
+
+      - name: Install dependencies (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
         run: pnpm install --frozen-lockfile
 
       - name: Add local workspace binaries to PATH (POSIX)
-        if: matrix.platform != 'win'
+        if: runner.os != 'Windows'
         shell: bash
         run: echo "$PWD/node_modules/.bin" >> "$GITHUB_PATH"
 
       - name: Add local workspace binaries to PATH (Windows)
-        if: matrix.platform == 'win'
+        if: runner.os == 'Windows'
         shell: pwsh
         run: Add-Content -Path $env:GITHUB_PATH -Value "$PWD\node_modules\.bin"
 
       - name: Resolve release version (POSIX)
         id: version_posix
-        if: matrix.platform != 'win'
+        if: runner.os != 'Windows'
         shell: bash
         env:
           INPUT_VERSION: ${{ inputs.version }}
@@ -96,7 +99,7 @@ jobs:
 
       - name: Resolve release version (Windows)
         id: version_win
-        if: matrix.platform == 'win'
+        if: runner.os == 'Windows'
         shell: pwsh
         env:
           INPUT_VERSION: ${{ inputs.version }}
@@ -116,12 +119,18 @@ jobs:
           path: ${{ matrix.electron_cache }}
           key: electron-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('node_modules/.pnpm/electron@*/node_modules/electron/package.json') }}
 
-      - name: Ensure Electron runtime is installed
-        shell: ${{ matrix.shell }}
+      - name: Ensure Electron runtime is installed (POSIX)
+        if: runner.os != 'Windows'
+        shell: bash
+        run: vp run --filter @t3tools/desktop ensure:electron
+
+      - name: Ensure Electron runtime is installed (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
         run: vp run --filter @t3tools/desktop ensure:electron
 
       - name: Build Wheelhouse installer (POSIX)
-        if: matrix.platform != 'win'
+        if: runner.os != 'Windows'
         shell: bash
         env:
           BUILD_VERSION: ${{ steps.version_posix.outputs.version }}
@@ -134,7 +143,7 @@ jobs:
           --output-dir "release-artifacts/${{ matrix.platform }}-${{ matrix.arch }}"
 
       - name: Build Wheelhouse installer (Windows)
-        if: matrix.platform == 'win'
+        if: runner.os == 'Windows'
         shell: pwsh
         env:
           BUILD_VERSION: ${{ steps.version_win.outputs.version }}
@@ -179,6 +188,7 @@ jobs:
           path: dist-release/linux-x64
 
       - name: Publish installers to GitHub Release
+        shell: bash
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_REPO: ${{ github.repository }}
@@ -201,8 +211,12 @@ jobs:
             exit 1
           fi
           mapfile -t assets < <(find dist-release -type f \( -name '*.exe' -o -name '*.dmg' -o -name '*.AppImage' -o -name '*.blockmap' -o -name 'latest*.yml' \) | sort)
+          release_args=(--title "Wheelhouse $RELEASE_TAG" --generate-notes)
+          if [[ "$RELEASE_TAG" == *-* ]]; then
+            release_args+=(--prerelease)
+          fi
           if gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
             gh release upload "$RELEASE_TAG" "${assets[@]}" --clobber
           else
-            gh release create "$RELEASE_TAG" "${assets[@]}" --title "Wheelhouse $RELEASE_TAG" --generate-notes
+            gh release create "$RELEASE_TAG" "${assets[@]}" "${release_args[@]}"
           fi

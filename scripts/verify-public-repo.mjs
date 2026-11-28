@@ -322,6 +322,18 @@ const verifyLegalAndPolicyFiles = () => {
   return requiredFiles;
 };
 
+const assertStaticWorkflowShell = (shellValue, location) => {
+  if (shellValue === undefined) return;
+  if (typeof shellValue !== "string" || shellValue.trim().length === 0) {
+    fail(`${location}: shell must be a non-empty static string, got ${String(shellValue)}.`);
+  }
+  if (shellValue.includes("${{")) {
+    fail(
+      `${location}: dynamic GitHub Actions expression is forbidden in shell ("${shellValue}"). Use a static shell value such as bash or pwsh.`,
+    );
+  }
+};
+
 const verifyWorkflows = () => {
   const workflowsDir = NodePath.join(repoRoot, ".github/workflows");
   if (!NodeFS.existsSync(workflowsDir)) {
@@ -361,6 +373,8 @@ const verifyWorkflows = () => {
       fail(`${relPath}: parsed YAML root must be a mapping object.`);
     }
 
+    assertStaticWorkflowShell(doc.defaults?.run?.shell, `${relPath}: defaults.run`);
+
     const triggers = doc.on;
     if (
       triggers &&
@@ -387,6 +401,10 @@ const verifyWorkflows = () => {
       if (!job || typeof job !== "object") {
         fail(`${relPath}: job "${jobId}" must be a mapping object.`);
       }
+      assertStaticWorkflowShell(
+        job.defaults?.run?.shell,
+        `${relPath}: job "${jobId}" defaults.run`,
+      );
       const runners = resolveJobRunners(job["runs-on"], job);
       if (runners.length === 0) {
         fail(`${relPath}: job "${jobId}" is missing runs-on.`);
@@ -403,6 +421,7 @@ const verifyWorkflows = () => {
       for (let i = 0; i < steps.length; i += 1) {
         const step = steps[i];
         if (!step || typeof step !== "object") continue;
+        assertStaticWorkflowShell(step.shell, `${relPath}: job "${jobId}" step ${i + 1}`);
         if (typeof step.uses === "string") {
           if (step.uses.startsWith("./")) {
             fail(
