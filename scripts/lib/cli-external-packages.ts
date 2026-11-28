@@ -1,5 +1,10 @@
 /** Keep bundler externals and staged runtime dependency roots aligned. */
 // Filesystem-loaded externals need dependencies outside the bundle.
+const CLI_RUNTIME_EXTERNAL_EXACT = [
+  // outboundHttp.ts loads undici via createRequire(import.meta.url)("undici").
+  "undici",
+] as const;
+
 const CLI_RUNTIME_EXTERNAL_PREFIXES = [
   // Playwright reads package.json and browsers.json beside its runtime modules.
   "playwright-core",
@@ -20,7 +25,10 @@ const CLI_RUNTIME_EXTERNAL_PREFIXES = [
 ] as const;
 
 export function isRuntimeExternalCliDependency(id: string): boolean {
-  return CLI_RUNTIME_EXTERNAL_PREFIXES.some((prefix) => id.startsWith(prefix));
+  return (
+    CLI_RUNTIME_EXTERNAL_EXACT.some((name) => id === name || id.startsWith(`${name}/`)) ||
+    CLI_RUNTIME_EXTERNAL_PREFIXES.some((prefix) => id.startsWith(prefix))
+  );
 }
 
 /** Use neverBundle: false from alwaysBundle means no opinion and leaves transitive packages bundled. */

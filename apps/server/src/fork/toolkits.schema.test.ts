@@ -4,19 +4,14 @@ import { advertisedJsonSchema } from "../mcp/advertisedJsonSchema.ts";
 import { WHEELHOUSE_TOOL_NAMES } from "./fabric/personas.ts";
 
 const LANE_TOOL_MODULES = [
-  "./apps/tools.ts",
-  "./business/tools.ts",
   "./human/tools.ts",
   "./runs/tools.ts",
   "./secrets/tools.ts",
   "./files/tools.ts",
-  "./otp/tools.ts",
   "./forms/tools.ts",
   "./prefs/tools.ts",
   "./siteTools/tools.ts",
   "./perception/tools.ts",
-  "./fixMode/tools.ts",
-  "./media/tools.ts",
   "./fabric/tools.ts",
   "./browser/toolkit/tools.ts",
   "./native/tools.ts",

@@ -42,9 +42,11 @@ describe("shouldBundleCliDependency", () => {
       "koffi",
       "@clerk/electron-passkeys",
       "node-addon-api",
+      "undici",
     ]) {
       assert.strictEqual(shouldBundleCliDependency(id), false, id);
     }
+    assert.strictEqual(shouldBundleCliDependency("undici-types"), true, "undici-types");
   });
 
   it("treats prefix-matched siblings as external", () => {

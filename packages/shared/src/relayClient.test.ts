@@ -11,6 +11,7 @@ import * as Hex from "effect/encoding/Hex";
 import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
+import * as Path from "effect/Path";
 import * as PlatformError from "effect/PlatformError";
 import * as Sink from "effect/Sink";
 import * as Stream from "effect/Stream";
@@ -154,11 +155,19 @@ describe("RelayClient", () => {
   it.effect("cancels a contended install without removing the other installer's lock", () =>
     Effect.gen(function* () {
       const fileSystem = yield* FileSystem.FileSystem;
+      const path = yield* Path.Path;
       const baseDir = yield* fileSystem.makeTempDirectoryScoped({ prefix: "t3-cloudflared-test-" });
-      const directory = `${baseDir}/tools/cloudflared/${RelayClient.CLOUDFLARED_VERSION}/linux-x64`;
-      const lockPath = `${directory}/cloudflared.lock`;
-      yield* fileSystem.makeDirectory(directory, { recursive: true });
-      yield* fileSystem.writeFileString(lockPath, "other-installer");
+      const directory = path.join(
+        baseDir,
+        "tools",
+        "cloudflared",
+        RelayClient.CLOUDFLARED_VERSION,
+        "linux-x64",
+      );
+      const lockPath = path.join(directory, "cloudflared.lock");
+      const owner = `${process.pid}-other-installer`;
+      yield* fileSystem.makeDirectory(lockPath, { recursive: true });
+      yield* fileSystem.writeFileString(path.join(lockPath, owner), "other-installer");
       const contended = yield* Deferred.make<void>();
       const manager = yield* RelayClient.makeCloudflaredRelayClient({ baseDir }).pipe(
         Effect.provideService(FileSystem.FileSystem, {
@@ -176,7 +185,7 @@ describe("RelayClient", () => {
       const installing = yield* manager.install.pipe(Effect.forkChild);
       yield* Deferred.await(contended);
       yield* Fiber.interrupt(installing);
-      expect(yield* fileSystem.readFileString(lockPath)).toBe("other-installer");
+      expect(yield* fileSystem.readFileString(path.join(lockPath, owner))).toBe("other-installer");
     }).pipe(
       Effect.scoped,
       Effect.provide(
@@ -194,15 +203,23 @@ describe("RelayClient", () => {
   it.effect.each(["live owner", "recent legacy"] as const)("keeps a lock with a %s", (kind) =>
     Effect.gen(function* () {
       const fileSystem = yield* FileSystem.FileSystem;
+      const path = yield* Path.Path;
       const baseDir = yield* fileSystem.makeTempDirectoryScoped({ prefix: "t3-cloudflared-test-" });
-      const lockPath = `${baseDir}/tools/cloudflared/${RelayClient.CLOUDFLARED_VERSION}/linux-x64/cloudflared.lock`;
+      const lockPath = path.join(
+        baseDir,
+        "tools",
+        "cloudflared",
+        RelayClient.CLOUDFLARED_VERSION,
+        "linux-x64",
+        "cloudflared.lock",
+      );
       const owner = `${process.pid}-still-running`;
-      yield* fileSystem.makeDirectory(lockPath.slice(0, lockPath.lastIndexOf("/")), {
+      yield* fileSystem.makeDirectory(path.dirname(lockPath), {
         recursive: true,
       });
       if (kind === "live owner") {
         yield* fileSystem.makeDirectory(lockPath);
-        yield* fileSystem.writeFileString(`${lockPath}/${owner}`, "");
+        yield* fileSystem.writeFileString(path.join(lockPath, owner), "");
       } else {
         yield* fileSystem.writeFileString(lockPath, "");
       }
@@ -283,22 +300,30 @@ describe("RelayClient", () => {
   it.effect("keeps a replacement lock when a stale contender resumes cleanup", () =>
     Effect.gen(function* () {
       const fileSystem = yield* FileSystem.FileSystem;
+      const path = yield* Path.Path;
       const baseDir = yield* fileSystem.makeTempDirectoryScoped({ prefix: "t3-cloudflared-test-" });
-      const lockPath = `${baseDir}/tools/cloudflared/${RelayClient.CLOUDFLARED_VERSION}/linux-x64/cloudflared.lock`;
+      const lockPath = path.join(
+        baseDir,
+        "tools",
+        "cloudflared",
+        RelayClient.CLOUDFLARED_VERSION,
+        "linux-x64",
+        "cloudflared.lock",
+      );
       const abandoned = "2147483647-exited-installer";
       const replacement = `${process.pid}-replacement`;
       yield* fileSystem.makeDirectory(lockPath, { recursive: true });
-      yield* fileSystem.writeFileString(`${lockPath}/${abandoned}`, "");
+      yield* fileSystem.writeFileString(path.join(lockPath, abandoned), "");
       const checked = yield* Deferred.make<void>();
       let replaced = false;
       const manager = yield* RelayClient.makeCloudflaredRelayClient({ baseDir }).pipe(
         Effect.provideService(FileSystem.FileSystem, {
           ...fileSystem,
-          readDirectory: (path) =>
-            fileSystem.readDirectory(path).pipe(
+          readDirectory: (targetPath) =>
+            fileSystem.readDirectory(targetPath).pipe(
               Effect.tap((entries) =>
                 Effect.gen(function* () {
-                  if (path !== lockPath) return;
+                  if (targetPath !== lockPath) return;
                   if (replaced) {
                     expect(entries).toEqual([replacement]);
                     yield* Deferred.succeed(checked, undefined);
@@ -307,7 +332,7 @@ describe("RelayClient", () => {
                   replaced = true;
                   yield* fileSystem.rename(lockPath, `${lockPath}.old`);
                   yield* fileSystem.makeDirectory(lockPath);
-                  yield* fileSystem.writeFileString(`${lockPath}/${replacement}`, "");
+                  yield* fileSystem.writeFileString(path.join(lockPath, replacement), "");
                 }),
               ),
             ),
@@ -323,8 +348,16 @@ describe("RelayClient", () => {
   it.effect("releases the install lock when a download is cancelled", () =>
     Effect.gen(function* () {
       const fileSystem = yield* FileSystem.FileSystem;
+      const path = yield* Path.Path;
       const baseDir = yield* fileSystem.makeTempDirectoryScoped({ prefix: "t3-cloudflared-test-" });
-      const lockPath = `${baseDir}/tools/cloudflared/${RelayClient.CLOUDFLARED_VERSION}/linux-x64/cloudflared.lock`;
+      const lockPath = path.join(
+        baseDir,
+        "tools",
+        "cloudflared",
+        RelayClient.CLOUDFLARED_VERSION,
+        "linux-x64",
+        "cloudflared.lock",
+      );
       const downloading = yield* Deferred.make<void>();
       const manager = yield* RelayClient.makeCloudflaredRelayClient({ baseDir });
       const installing = yield* manager
@@ -355,8 +388,16 @@ describe("RelayClient", () => {
   it.effect.skipIf(windowsHost)("releases a lock acquired while installation is cancelled", () =>
     Effect.gen(function* () {
       const fileSystem = yield* FileSystem.FileSystem;
+      const path = yield* Path.Path;
       const baseDir = yield* fileSystem.makeTempDirectoryScoped({ prefix: "t3-cloudflared-test-" });
-      const lockPath = `${baseDir}/tools/cloudflared/${RelayClient.CLOUDFLARED_VERSION}/linux-x64/cloudflared.lock`;
+      const lockPath = path.join(
+        baseDir,
+        "tools",
+        "cloudflared",
+        RelayClient.CLOUDFLARED_VERSION,
+        "linux-x64",
+        "cloudflared.lock",
+      );
       const acquired = yield* Deferred.make<void>();
       const completeWrite = yield* Deferred.make<void>();
       let pauseWrite = true;

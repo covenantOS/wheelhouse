@@ -36,7 +36,7 @@ jobs:
             arch: arm64
             electron_cache: ~/Library/Caches/electron
           - label: Linux x64 (.AppImage)
-            os: ubuntu-latest
+            os: ubuntu-24.04
             platform: linux
             target: AppImage
             arch: x64

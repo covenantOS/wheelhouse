@@ -47,6 +47,9 @@ vi.mock("electron", () => ({
     },
   },
   BrowserWindow: { fromWebContents },
+  systemPreferences: {
+    getUserDefault: () => false,
+  },
   session: {
     fromPartition,
   },

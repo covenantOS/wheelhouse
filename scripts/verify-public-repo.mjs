@@ -11,7 +11,17 @@ import * as NodeURL from "node:url";
 const scriptDir = NodePath.dirname(NodeURL.fileURLToPath(import.meta.url));
 const repoRoot = NodePath.resolve(scriptDir, "..");
 
-const ALLOWED_STANDARD_RUNNERS = new Set(["ubuntu-latest", "windows-latest", "macos-latest"]);
+const ALLOWED_STANDARD_RUNNERS = new Set([
+  "ubuntu-latest",
+  "ubuntu-24.04",
+  "ubuntu-22.04",
+  "windows-latest",
+  "windows-2025",
+  "windows-2022",
+  "macos-latest",
+  "macos-15",
+  "macos-14",
+]);
 const SKIP_DIRS = new Set([".git", ".repos", ".t3", "dist", "dist-electron", "node_modules"]);
 
 const fail = (message) => {

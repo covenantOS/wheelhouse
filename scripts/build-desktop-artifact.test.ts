@@ -648,6 +648,8 @@ it.layer(NodeServices.layer)("build-desktop-artifact", (it) => {
           "@opencode-ai/sdk": "^1.3.15",
           "@pierre/diffs": "1.3.0",
           "node-pty": "1.1.0",
+          undici: "8.12.4",
+          "undici-types": "7.16.0",
         },
         desktopDependencies: {
           "@napi-rs/keyring": "1.3.0",
@@ -659,6 +661,7 @@ it.layer(NodeServices.layer)("build-desktop-artifact", (it) => {
       {
         "@ff-labs/fff-node": "0.9.4",
         "node-pty": "1.1.0",
+        undici: "8.12.4",
         "@napi-rs/keyring": "1.3.0",
         "playwright-core": "1.60.0",
         "@ff-labs/fff-bin-darwin-arm64": "0.9.4",
@@ -1758,6 +1761,10 @@ it.layer(NodeServices.layer)("build-desktop-artifact", (it) => {
       assert.include(nsh, exe);
     }
     assert.include(nsh, "Uninstall*.exe");
+    assert.include(nsh, '!include "StrFunc.nsh"');
+    assert.include(nsh, "!macro customAppRunningMessages");
+    assert.include(nsh, "!macro customInstall");
+    assert.notInclude(nsh, "${__FILEDIR__}/");
     assert.include(nsh, "!macro customInit");
     assert.include(nsh, "!macro customRemoveFiles");
     assert.include(nsh, '!define WHEELHOUSE_DEDICATED_DIR_NAME "\\Wheelhouse"');
