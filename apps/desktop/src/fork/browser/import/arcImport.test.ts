@@ -3,6 +3,7 @@
 import * as NodeFS from "node:fs";
 import * as NodeOS from "node:os";
 import * as NodePath from "node:path";
+import * as NodeURL from "node:url";
 
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { describe, expect, it } from "@effect/vitest";
@@ -24,7 +25,7 @@ import { arcInstallFromDataRoot } from "./arcPaths.ts";
 import type { ArcCredentialInput, ArcImportTarget } from "./target.ts";
 
 const fixture = (name: string): string =>
-  new URL(`./__fixtures__/${name}`, import.meta.url).pathname;
+  NodeURL.fileURLToPath(new URL(`./__fixtures__/${name}`, import.meta.url));
 
 const readFixture = (name: string): string => NodeFS.readFileSync(fixture(name), "utf8");
 

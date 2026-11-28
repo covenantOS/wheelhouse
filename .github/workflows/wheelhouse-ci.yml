@@ -149,6 +149,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
+        # Upstream apps/server unit tests target Linux (matching upstream ci.yml);
+        # cross-OS contracts, shared, and desktop unit tests run in the `test` job above.
         include:
           - os: ubuntu-latest
             playwright_cache: ~/.cache/ms-playwright
@@ -166,34 +168,6 @@ jobs:
             playwright_cache: ~/.cache/ms-playwright
             shard: 4
             shard_total: 4
-          - os: macos-latest
-            playwright_cache: ~/Library/Caches/ms-playwright
-            shard: 1
-            shard_total: 3
-          - os: macos-latest
-            playwright_cache: ~/Library/Caches/ms-playwright
-            shard: 2
-            shard_total: 3
-          - os: macos-latest
-            playwright_cache: ~/Library/Caches/ms-playwright
-            shard: 3
-            shard_total: 3
-          - os: windows-latest
-            playwright_cache: ~/AppData/Local/ms-playwright
-            shard: 1
-            shard_total: 4
-          - os: windows-latest
-            playwright_cache: ~/AppData/Local/ms-playwright
-            shard: 2
-            shard_total: 4
-          - os: windows-latest
-            playwright_cache: ~/AppData/Local/ms-playwright
-            shard: 3
-            shard_total: 4
-          - os: windows-latest
-            playwright_cache: ~/AppData/Local/ms-playwright
-            shard: 4
-            shard_total: 4
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -207,60 +181,32 @@ jobs:
           node-version-file: package.json
           cache: pnpm
 
-      - name: Install dependencies (POSIX)
-        if: runner.os != 'Windows'
+      - name: Install dependencies
         shell: bash
         run: pnpm install --frozen-lockfile
 
-      - name: Install dependencies (Windows)
-        if: runner.os == 'Windows'
-        shell: pwsh
-        run: pnpm install --frozen-lockfile
-
-      - name: Add local workspace binaries to PATH (POSIX)
-        if: runner.os != 'Windows'
+      - name: Add local workspace binaries to PATH
         shell: bash
         run: echo "$PWD/node_modules/.bin" >> "$GITHUB_PATH"
 
-      - name: Add local workspace binaries to PATH (Windows)
-        if: runner.os == 'Windows'
-        shell: pwsh
-        run: Add-Content -Path $env:GITHUB_PATH -Value "$PWD\node_modules\.bin"
-
-      - name: Resolve Playwright version (POSIX)
-        id: playwright_version_posix
-        if: runner.os != 'Windows'
+      - name: Resolve Playwright version
+        id: playwright_version
         shell: bash
         run: echo "version=$(node -p "require('./apps/server/node_modules/playwright-core/package.json').version")" >> "$GITHUB_OUTPUT"
-
-      - name: Resolve Playwright version (Windows)
-        id: playwright_version_win
-        if: runner.os == 'Windows'
-        shell: pwsh
-        run: |
-          $ErrorActionPreference = 'Stop'
-          $version = node -p "require('./apps/server/node_modules/playwright-core/package.json').version"
-          Add-Content -Path $env:GITHUB_OUTPUT -Value "version=$version"
 
       - name: Cache Chromium
         id: chromium_cache
         uses: actions/cache@v4
         with:
           path: ${{ matrix.playwright_cache }}
-          key: playwright-chromium-shell-${{ runner.os }}-${{ runner.arch }}-${{ steps.playwright_version_posix.outputs.version || steps.playwright_version_win.outputs.version }}
+          key: playwright-chromium-shell-${{ runner.os }}-${{ runner.arch }}-${{ steps.playwright_version.outputs.version }}
 
-      - name: Install Chromium for server browser tests (POSIX)
-        if: runner.os != 'Windows' && steps.chromium_cache.outputs.cache-hit != 'true'
+      - name: Install Chromium for server browser tests
+        if: steps.chromium_cache.outputs.cache-hit != 'true'
         shell: bash
         run: node apps/server/node_modules/playwright-core/cli.js install --only-shell chromium
 
-      - name: Install Chromium for server browser tests (Windows)
-        if: runner.os == 'Windows' && steps.chromium_cache.outputs.cache-hit != 'true'
-        shell: pwsh
-        run: node apps/server/node_modules/playwright-core/cli.js install --only-shell chromium
-
       - name: Install missing Chromium system dependencies
-        if: runner.os == 'Linux'
         shell: bash
         run: |
           browser=$(find "$HOME/.cache/ms-playwright" -name chrome-headless-shell -type f -print -quit)
@@ -269,18 +215,9 @@ jobs:
             node apps/server/node_modules/playwright-core/cli.js install-deps chromium
           fi
 
-      - name: Run server unit tests (POSIX)
-        if: runner.os != 'Windows'
+      - name: Run server unit tests
         shell: bash
         run: pnpm --filter t3 exec vp test run --shard "${{ matrix.shard }}/${{ matrix.shard_total }}"
-
-      - name: Run server unit tests (Windows)
-        if: runner.os == 'Windows'
-        shell: pwsh
-        run: |
-          $ErrorActionPreference = 'Stop'
-          pnpm --filter t3 exec vp test run --shard "${{ matrix.shard }}/${{ matrix.shard_total }}"
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
   desktop_bundle:
     name: Desktop bundle verification

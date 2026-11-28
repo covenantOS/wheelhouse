@@ -324,7 +324,7 @@ describe("DesktopSettings", () => {
         const dotfiles = yield* fileSystem.makeTempDirectoryScoped({
           prefix: "t3-desktop-settings-dotfiles-",
         });
-        const linkedSettingsPath = `${dotfiles}/desktop-settings.json`;
+        const linkedSettingsPath = environment.path.join(dotfiles, "desktop-settings.json");
         yield* fileSystem.writeFileString(linkedSettingsPath, "{}\n");
         yield* fileSystem.makeDirectory(environment.stateDir, { recursive: true });
         yield* fileSystem.symlink(linkedSettingsPath, environment.desktopSettingsPath);
@@ -349,9 +349,12 @@ describe("DesktopSettings", () => {
         const environment = yield* DesktopEnvironment.DesktopEnvironment;
         const fileSystem = yield* FileSystem.FileSystem;
         const settings = yield* DesktopAppSettings.DesktopAppSettings;
-        yield* fileSystem.makeDirectory(`${environment.desktopSettingsPath}/occupied`, {
-          recursive: true,
-        });
+        yield* fileSystem.makeDirectory(
+          environment.path.join(environment.desktopSettingsPath, "occupied"),
+          {
+            recursive: true,
+          },
+        );
 
         const error = yield* settings.setServerExposureMode("network-accessible").pipe(Effect.flip);
 

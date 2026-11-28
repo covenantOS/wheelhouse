@@ -1797,6 +1797,7 @@ it.layer(NodeServices.layer)("build-desktop-artifact", (it) => {
         assert.notInclude(metadata.homepage, "t3.codes");
         assert.notInclude(metadata.author, "T3 Tools");
 
+        assert.equal(WINDOWS_PACKAGED_PAYLOAD_FILE_LIMIT, 80 + DESKTOP_LEGAL_FILES.length);
         for (const legalFile of DESKTOP_LEGAL_FILES) {
           assert.isTrue(
             DESKTOP_EXTRA_RESOURCES.some(

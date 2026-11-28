@@ -54,7 +54,7 @@ const offenders = Effect.gen(function* () {
   const src = yield* sourceRoot;
   const flagged: string[] = [];
   for (const file of yield* sourcesUnder(path.join(src, "fork"))) {
-    const relative = path.relative(src, file);
+    const relative = path.relative(src, file).replaceAll("\\", "/");
     if (GATE_FILES.has(relative)) continue;
     if (rawCaptureLines(yield* fs.readFileString(file)).length > 0) flagged.push(relative);
   }

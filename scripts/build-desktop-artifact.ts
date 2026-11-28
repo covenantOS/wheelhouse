@@ -1057,7 +1057,10 @@ export function resolveWindowsServerAsarIgnoreGlobs(arch: typeof BuildArch.Type)
   ];
 }
 
-export const WINDOWS_PACKAGED_PAYLOAD_FILE_LIMIT = 80;
+export const DESKTOP_LEGAL_FILES = ["LICENSE", "NOTICE", "TRADEMARK.md"] as const;
+export const DESKTOP_LEGAL_RESOURCE_SOURCE_DIR = "apps/desktop/prod-resources/legal";
+// Upstream Windows payload ceiling (80) plus the bundled Apache-2.0 / MIT / Trademark legal files.
+export const WINDOWS_PACKAGED_PAYLOAD_FILE_LIMIT = 80 + DESKTOP_LEGAL_FILES.length;
 export const WINDOWS_SERVER_RESOURCE_SOURCE_DIR = "apps/desktop/prod-resources/windows-server";
 export const WINDOWS_SERVER_EXTRA_RESOURCES = [
   {
@@ -1086,8 +1089,6 @@ export const WSL_RUNTIME_EXTRA_RESOURCES = [
   WSL_RUNTIME_ARCHIVE_EXTRA_RESOURCE,
   WSL_RUNTIME_ARCHIVE_HASH_EXTRA_RESOURCE,
 ] as const;
-export const DESKTOP_LEGAL_FILES = ["LICENSE", "NOTICE", "TRADEMARK.md"] as const;
-export const DESKTOP_LEGAL_RESOURCE_SOURCE_DIR = "apps/desktop/prod-resources/legal";
 
 export const DESKTOP_EXTRA_RESOURCES = [
   {
